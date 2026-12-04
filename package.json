@@ -11,6 +11,8 @@
     "smoke:http": "node scripts/smoke-http.mjs",
     "test:rules": "node --test tests/firestore.rules.test.mjs",
     "test:e2e": "playwright test",
+    "test": "npm run test:rules",
+    "check": "npm run lint && npm run test:rules && npm run build -- --webpack",
     "migrate:legacy:dry": "npx -y -p firebase-admin node scripts/backfill-legacy-fields.mjs --dry-run",
     "migrate:legacy": "npx -y -p firebase-admin node scripts/backfill-legacy-fields.mjs",
     "migrate:user-links:dry": "npx -y -p firebase-admin node scripts/backfill-user-links.mjs --dry-run",
@@ -37,4 +39,5 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   }
+  
 }
