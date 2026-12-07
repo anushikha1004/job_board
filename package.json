@@ -9,8 +9,10 @@
     "lint": "eslint",
     "smoke:ci": "npm run lint && npm run build -- --webpack",
     "smoke:http": "node scripts/smoke-http.mjs",
-    "test:rules": "node --test tests/firestore.rules.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore \"node --test tests/firestore.rules.test.mjs\"",
     "test:e2e": "playwright test",
+    "test": "npm run test:rules",
+    "check": "npm run lint && npm run test:rules && npm run build -- --webpack",
     "migrate:legacy:dry": "npx -y -p firebase-admin node scripts/backfill-legacy-fields.mjs --dry-run",
     "migrate:legacy": "npx -y -p firebase-admin node scripts/backfill-legacy-fields.mjs",
     "migrate:user-links:dry": "npx -y -p firebase-admin node scripts/backfill-user-links.mjs --dry-run",
@@ -27,6 +29,7 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@playwright/test": "^1.53.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
@@ -34,6 +37,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "firebase-tools": "^15.38.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

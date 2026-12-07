@@ -84,6 +84,8 @@ test("company can create own job", async () => {
       apply_url: "https://example.com/apply",
       salary_range: { min: 100000, max: 150000, currency: "USD" },
       postedBy: "company_1",
+      status: "open",
+      pipeline_state: "new",
       created_at: nowTs(),
       updated_at: nowTs(),
     })
@@ -139,6 +141,8 @@ test("company cannot mutate immutable job fields (created_at)", async () => {
       apply_url: "https://example.com/apply",
       salary_range: { min: 120000, max: 170000, currency: "USD" },
       postedBy: "company_1",
+      status: "open",
+      pipeline_state: "new",
       created_at: createdAt,
       updated_at: createdAt,
     });
